@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SKALA 뉴스레터</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f3efe7;
+        --panel: rgba(255, 255, 255, 0.78);
+        --panel-strong: rgba(255, 255, 255, 0.94);
+        --text: #1d242b;
+        --muted: #5d6670;
+        --brand: #0f5f66;
+        --brand-2: #c86b3c;
+        --line: rgba(29, 36, 43, 0.12);
+        --shadow: 0 24px 60px rgba(31, 39, 45, 0.12);
+        --radius-xl: 32px;
+        --radius-lg: 24px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top right, rgba(15, 95, 102, 0.18), transparent 26%),
+          radial-gradient(circle at 10% 20%, rgba(200, 107, 60, 0.16), transparent 28%),
+          linear-gradient(180deg, #faf7f1 0%, var(--bg) 46%, #f0e8db 100%);
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image: linear-gradient(rgba(255, 255, 255, 0.34) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.2) 1px, transparent 1px);
+        background-size: 88px 88px;
+        mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+        opacity: 0.45;
+      }
+
+      .page {
+        position: relative;
+        max-width: 1140px;
+        margin: 0 auto;
+        padding: 28px 20px 72px;
+      }
+
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        padding: 8px 0 26px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: inherit;
+      }
+
+      .brand-mark {
+        width: 42px;
+        height: 42px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, var(--brand), #184f93);
+        box-shadow: 0 10px 26px rgba(15, 95, 102, 0.28);
+        display: grid;
+        place-items: center;
+        color: white;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+      }
+
+      .brand-text strong {
+        display: block;
+        font-size: 1rem;
+        letter-spacing: 0.16em;
+      }
+
+      .brand-text span {
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .nav a {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 0.95rem;
+        padding: 10px 14px;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        transition: 180ms ease;
+      }
+
+      .nav a:hover {
+        color: var(--text);
+        border-color: var(--line);
+        background: rgba(255, 255, 255, 0.6);
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 22px;
+        align-items: stretch;
+      }
+
+      .panel {
+        background: var(--panel);
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.68);
+        box-shadow: var(--shadow);
+        border-radius: var(--radius-xl);
+      }
+
+      .intro,
+      .subscribe,
+      .issues,
+      .events,
+      .stats,
+      .note {
+        padding: 24px;
+      }
+
+      .intro {
+        min-height: 520px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        width: fit-content;
+        padding: 9px 14px;
+        border-radius: 999px;
+        background: rgba(15, 95, 102, 0.1);
+        color: var(--brand);
+        font-weight: 700;
+        font-size: 0.92rem;
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: var(--brand-2);
+        box-shadow: 0 0 0 5px rgba(200, 107, 60, 0.14);
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+
+      h1 {
+        margin-top: 18px;
+        font-size: clamp(3rem, 6vw, 5.8rem);
+        line-height: 0.96;
+        letter-spacing: -0.05em;
+      }
+
+      .lead {
+        margin-top: 18px;
+        max-width: 44rem;
+        font-size: clamp(1.02rem, 1.6vw, 1.18rem);
+        line-height: 1.85;
+        color: var(--muted);
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 28px;
+      }
+
+      .chip {
+        padding: 10px 14px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.62);
+        border: 1px solid rgba(29, 36, 43, 0.08);
+        color: var(--text);
+        font-weight: 700;
+        font-size: 0.92rem;
+      }
+
+      .subscribe {
+        display: grid;
+        gap: 16px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(250, 247, 241, 0.82));
+      }
+
+      .subscribe-card {
+        border-radius: var(--radius-lg);
+        padding: 22px;
+        background: var(--panel-strong);
+        border: 1px solid rgba(29, 36, 43, 0.08);
+      }
+
+      .subscribe-card h2,
+      .section-head h2 {
+        font-size: clamp(1.35rem, 2.4vw, 2rem);
+        letter-spacing: -0.03em;
+      }
+
+      .subscribe-card p,
+      .section-head p,
+      .issue p,
+      .event p,
+      .note p {
+        margin-top: 10px;
+        color: var(--muted);
+        line-height: 1.75;
+      }
+
+      .newsletter-form {
+        display: grid;
+        gap: 12px;
+        margin-top: 18px;
+      }
+
+      .field {
+        display: grid;
+        gap: 8px;
+      }
+
+      .field label {
+        font-weight: 700;
+        font-size: 0.94rem;
+      }
+
+      .field input,
+      .field select {
+        appearance: none;
+        width: 100%;
+        min-height: 52px;
+        border-radius: 16px;
+        border: 1px solid rgba(29, 36, 43, 0.12);
+        background: rgba(255, 255, 255, 0.88);
+        padding: 0 16px;
+        font: inherit;
+        color: var(--text);
+      }
+
+      .form-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 8px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 50px;
+        padding: 0 18px;
+        border-radius: 999px;
+        text-decoration: none;
+        border: 1px solid transparent;
+        font-weight: 700;
+        transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+      }
+
+      .button:hover {
+        transform: translateY(-1px);
+      }
+
+      .button.primary {
+        color: white;
+        background: linear-gradient(135deg, var(--brand), #184f93);
+        box-shadow: 0 14px 28px rgba(15, 95, 102, 0.24);
+      }
+
+      .button.secondary {
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.62);
+        border-color: var(--line);
+      }
+
+      .issues,
+      .events {
+        margin-top: 18px;
+      }
+
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 18px;
+        margin-bottom: 16px;
+      }
+
+      .cards {
+        display: grid;
+        gap: 14px;
+      }
+
+      .issue,
+      .event,
+      .note,
+      .stat {
+        background: var(--panel-strong);
+        border: 1px solid rgba(29, 36, 43, 0.08);
+        border-radius: var(--radius-lg);
+      }
+
+      .issue,
+      .event {
+        padding: 20px;
+      }
+
+      .issue {
+        display: grid;
+        grid-template-columns: 68px 1fr;
+        gap: 16px;
+        align-items: start;
+      }
+
+      .issue-badge {
+        width: 68px;
+        height: 68px;
+        border-radius: 20px;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(135deg, rgba(15, 95, 102, 0.12), rgba(200, 107, 60, 0.1));
+        color: var(--brand);
+        font-weight: 800;
+      }
+
+      .issue h3,
+      .event h3,
+      .note h3 {
+        font-size: 1.08rem;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 18px;
+      }
+
+      .stat {
+        padding: 20px;
+      }
+
+      .stat strong {
+        display: block;
+        font-size: clamp(1.8rem, 4vw, 2.8rem);
+        color: var(--brand);
+        letter-spacing: -0.04em;
+      }
+
+      .stat span {
+        display: block;
+        margin-top: 8px;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      .footer-note {
+        margin-top: 18px;
+        display: grid;
+        grid-template-columns: 1fr 0.9fr;
+        gap: 18px;
+      }
+
+      .note {
+        padding: 22px;
+      }
+
+      .note .mini {
+        font-size: 0.88rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--brand);
+        opacity: 0.85;
+      }
+
+      .note blockquote {
+        margin: 12px 0 0;
+        font-size: clamp(1.35rem, 2.8vw, 1.9rem);
+        line-height: 1.55;
+        letter-spacing: -0.03em;
+      }
+
+      .events-list {
+        display: grid;
+        gap: 12px;
+      }
+
+      .event {
+        display: grid;
+        grid-template-columns: 88px 1fr;
+        gap: 14px;
+      }
+
+      .event-date {
+        border-radius: 18px;
+        padding: 16px;
+        background: rgba(15, 95, 102, 0.1);
+        color: var(--brand);
+        font-weight: 800;
+        text-align: center;
+      }
+
+      .event-date strong {
+        display: block;
+        font-size: 1.5rem;
+      }
+
+      .event-date span {
+        display: block;
+        margin-top: 4px;
+        font-size: 0.9rem;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(18px);
+        transition: opacity 700ms ease, transform 700ms ease;
+      }
+
+      .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (max-width: 960px) {
+        .hero,
+        .footer-note,
+        .section-head {
+          grid-template-columns: 1fr;
+          display: grid;
+        }
+
+        .intro {
+          min-height: auto;
+        }
+
+        .stats {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 640px) {
+        .page {
+          padding-inline: 14px;
+          padding-bottom: 52px;
+        }
+
+        .topbar {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        h1 {
+          font-size: clamp(2.5rem, 15vw, 4rem);
+        }
+
+        .stats {
+          grid-template-columns: 1fr;
+        }
+
+        .issue,
+        .event {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar reveal">
+        <a class="brand" href="index.html" aria-label="SKALA 소개 페이지로 돌아가기">
+          <div class="brand-mark">S</div>
+          <div class="brand-text">
+            <strong>SKALA</strong>
+            <span>뉴스레터로 연결되는 성장 이야기</span>
+          </div>
+        </a>
+        <nav class="nav" aria-label="주요 섹션">
+          <a href="index.html">소개</a>
+          <a href="#subscribe">구독</a>
+          <a href="#issues">최근 소식</a>
+          <a href="#events">예정 일정</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <article class="panel intro reveal">
+          <div>
+            <div class="eyebrow">Newsletter</div>
+            <h1>
+              SKALA의
+              <br />
+              다음 한 걸음을
+              <br />
+              매주 받아보세요
+            </h1>
+            <p class="lead">
+              뉴스레터 페이지는 구독 전환을 위한 가장 중요한 접점입니다. 핵심 업데이트, 모집 일정,
+              프로그램 안내를 짧고 선명하게 전달하도록 구성했습니다.
+            </p>
+          </div>
+
+          <div>
+            <div class="chips" aria-label="구독 키워드">
+              <span class="chip">주간 업데이트</span>
+              <span class="chip">모집 안내</span>
+              <span class="chip">이벤트 소식</span>
+              <span class="chip">실무 인사이트</span>
+            </div>
+            <div class="stats" aria-label="뉴스레터 요약 지표">
+              <div class="stat">
+                <strong>1회</strong>
+                <span>매주 핵심만 정리해서 전달</span>
+              </div>
+              <div class="stat">
+                <strong>3분</strong>
+                <span>짧게 읽고 바로 행동할 수 있는 분량</span>
+              </div>
+              <div class="stat">
+                <strong>100%</strong>
+                <span>SKALA 관련 소식만 선별해 발송</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <aside class="panel subscribe reveal" id="subscribe">
+          <div class="subscribe-card">
+            <h2>뉴스레터 구독하기</h2>
+            <p>이메일 주소만 입력하면 다음 발행분부터 받아볼 수 있는 형태로 설계했습니다.</p>
+
+            <form class="newsletter-form">
+              <div class="field">
+                <label for="email">이메일</label>
+                <input id="email" name="email" type="email" placeholder="name@example.com" />
+              </div>
+              <div class="field">
+                <label for="interest">관심 주제</label>
+                <select id="interest" name="interest">
+                  <option>전체 소식</option>
+                  <option>프로그램 모집</option>
+                  <option>이벤트 / 세미나</option>
+                  <option>실무 인사이트</option>
+                </select>
+              </div>
+              <div class="form-actions">
+                <a class="button primary" href="mailto:hello@skala.example?subject=SKALA%20뉴스레터%20구독">구독 신청</a>
+                <a class="button secondary" href="index.html">소개 페이지 보기</a>
+              </div>
+            </form>
+          </div>
+
+          <div class="note">
+            <div class="mini">Why subscribe</div>
+            <blockquote>
+              한 번 정리된 정보는 더 오래 남고,
+              <br />
+              다음 행동으로 이어지기 쉽습니다.
+            </blockquote>
+          </div>
+        </aside>
+      </section>
+
+      <section class="issues reveal" id="issues">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Latest Issues</div>
+            <h2>최근 다룰 수 있는 소식들</h2>
+          </div>
+          <p>뉴스레터의 내용은 짧은 카드 형태로 요약해, 클릭 전에 핵심을 빠르게 보여주는 편이 좋습니다.</p>
+        </div>
+
+        <div class="cards">
+          <article class="issue">
+            <div class="issue-badge">01</div>
+            <div>
+              <h3>이번 달 프로그램 모집 일정</h3>
+              <p>신청 기간, 대상, 안내 링크를 한 단락 안에 정리해 바로 확인할 수 있게 합니다.</p>
+            </div>
+          </article>
+          <article class="issue">
+            <div class="issue-badge">02</div>
+            <div>
+              <h3>참여자 후기와 배운 점</h3>
+              <p>실제 참여자가 느낀 변화와 가장 유용했던 포인트를 짧게 소개합니다.</p>
+            </div>
+          </article>
+          <article class="issue">
+            <div class="issue-badge">03</div>
+            <div>
+              <h3>실무에 바로 쓰는 인사이트</h3>
+              <p>업무 흐름을 개선하는 팁, 체크리스트, 참고 자료를 요약해서 전달합니다.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="events reveal" id="events">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Upcoming</div>
+            <h2>예정 일정</h2>
+          </div>
+          <p>이벤트, 설명회, 모집 오픈처럼 구독 이유가 분명한 일정을 먼저 보여주면 전환이 더 잘 일어납니다.</p>
+        </div>
+
+        <div class="events-list">
+          <article class="event">
+            <div class="event-date"><strong>07</strong><span>AUG</span></div>
+            <div>
+              <h3>SKALA 오픈 안내 메일 발송</h3>
+              <p>구독자에게 가장 먼저 도착하는 첫 메일을 통해 페이지와 브랜드의 톤을 맞춥니다.</p>
+            </div>
+          </article>
+          <article class="event">
+            <div class="event-date"><strong>14</strong><span>AUG</span></div>
+            <div>
+              <h3>온라인 설명회 / Q&amp;A 세션</h3>
+              <p>뉴스레터에서 바로 신청할 수 있도록 일정과 참여 방법을 함께 제공합니다.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="footer-note reveal">
+        <article class="note">
+          <div class="mini">Editorial note</div>
+          <blockquote>
+            뉴스레터는 정보의 양보다,
+            <br />
+            다음에 무엇을 할지 정해주는 힘이 중요합니다.
+          </blockquote>
+        </article>
+        <article class="note">
+          <h3>연결 포인트</h3>
+          <p>
+            소개 페이지에서 뉴스레터로 자연스럽게 이동하고, 다시 소개 페이지나 문의로 되돌아올 수
+            있는 간단한 흐름을 만들었습니다.
+          </p>
+          <div class="form-actions" style="margin-top: 18px">
+            <a class="button primary" href="index.html">소개 페이지</a>
+            <a class="button secondary" href="#subscribe">구독하러 가기</a>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <script>
+      const elements = document.querySelectorAll(".reveal");
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries, observerInstance) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observerInstance.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.14 }
+        );
+
+        elements.forEach((element) => observer.observe(element));
+      } else {
+        elements.forEach((element) => element.classList.add("is-visible"));
+      }
+    </script>
+  </body>
+</html>
